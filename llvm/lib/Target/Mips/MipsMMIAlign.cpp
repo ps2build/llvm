@@ -95,7 +95,9 @@ bool alignLoop(Loop &L, ScalarEvolution &SE, DominatorTree &DT, LoopInfo &LI,
     if (!Step || Step->getAPInt().urem(16) != 0)
       continue;
     const SCEV *Start = AR->getStart();
-    if (!Exp.isSafeToExpandAt(Start, Ph->getTerminator()))
+    // The check block goes between Pred and Ph, so a start that uses a value
+    // defined in Ph is not available there.
+    if (!Exp.isSafeToExpandAt(Start, Pred->getTerminator()))
       continue;
     // A start a constant, non-multiple-of-16 offset from its base, as in
     // a[1], is not aligned when the base is: leave it to ldl/ldr.

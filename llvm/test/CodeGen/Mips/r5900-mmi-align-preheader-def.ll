@@ -1,4 +1,4 @@
-; RUN: opt -mtriple=mips64r5900el-ps2-elf -mcpu=r5900 -passes='mips-mmi-align,verify' -S %s | FileCheck %s
+; RUN: opt -mtriple=mips64r5900el-ps2-elf -mcpu=r5900 -mips-mmi-align-disable=false -passes='mips-mmi-align,verify' -S %s | FileCheck %s
 
 ; The start of the access is defined in the preheader. The alignment check
 ; goes before the preheader, where that value does not exist, so the loop

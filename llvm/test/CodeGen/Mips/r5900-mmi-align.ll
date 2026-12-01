@@ -1,6 +1,7 @@
-; RUN: opt -mtriple=mips64r5900el-ps2-elf -mcpu=r5900 -passes='loop-vectorize,mips-mmi-align,verify' -S %s | FileCheck %s --check-prefix=IR
-; RUN: opt -mtriple=mips64r5900el-ps2-elf -mcpu=r5900 -passes='loop-vectorize,mips-mmi-align,verify' %s -o - | llc -mtriple=mips64r5900el-ps2-elf -mcpu=r5900 -o - | FileCheck %s --check-prefix=ASM
-; RUN: opt -mtriple=mips64r5900el-ps2-elf -mcpu=r5900 -passes='loop-vectorize,mips-mmi-align,verify' -mips-mmi-align-disable -S %s | FileCheck %s --check-prefix=OFF
+; RUN: opt -mtriple=mips64r5900el-ps2-elf -mcpu=r5900 -mips-mmi-align-disable=false -passes='loop-vectorize,mips-mmi-align,verify' -S %s | FileCheck %s --check-prefix=IR
+; RUN: opt -mtriple=mips64r5900el-ps2-elf -mcpu=r5900 -mips-mmi-align-disable=false -passes='loop-vectorize,mips-mmi-align,verify' %s -o - | llc -mtriple=mips64r5900el-ps2-elf -mcpu=r5900 -o - | FileCheck %s --check-prefix=ASM
+; RUN: opt -mtriple=mips64r5900el-ps2-elf -mcpu=r5900 -passes='loop-vectorize,mips-mmi-align,verify' -S %s | FileCheck %s --check-prefix=OFF
+; RUN: opt -mtriple=mips64r5900el-ps2-elf -mcpu=r5900 -passes='loop-vectorize,mips-mmi-align,verify' -mips-mmi-align-disable=true -S %s | FileCheck %s --check-prefix=OFF
 
 target datalayout = "e-m:m-p:32:32-i8:8:32-i16:16:32-i64:64-n32:64-S64"
 

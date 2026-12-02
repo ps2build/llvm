@@ -29,7 +29,7 @@ using namespace llvm;
 #define DEBUG_TYPE "mips-mmi-align"
 
 static cl::opt<bool> DisableMMIAlign("mips-mmi-align-disable", cl::Hidden,
-                                     cl::init(false));
+                                     cl::init(true));
 
 namespace {
 
